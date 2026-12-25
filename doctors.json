@@ -1,0 +1,268 @@
+{
+  "demo": false,
+  "cities": [
+    {
+      "city": "Beersheba",
+      "lat": 31.253,
+      "lng": 34.791,
+      "doctors": [
+        {
+          "name": "מילגרוס אדרי",
+          "specialization": "Diabetic foot, Orthonyxia, Ingrown nails, Foot massage, Manicure"
+        },
+        {
+          "name": "נטי טיפנברג",
+          "specialization": "Diabetic foot, Ingrown nails, Manicure"
+        }
+      ]
+    },
+    {
+      "city": "Eilat",
+      "lat": 29.558,
+      "lng": 34.948,
+      "doctors": [
+        {
+          "name": "מרגריטה גפון",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails, Corn, Orthosis"
+        },
+        {
+          "name": "סגלית פרדס",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Ingrown nails, Corn, Orthosis, Manicure"
+        }
+      ]
+    },
+    {
+      "city": "Haifa",
+      "lat": 32.794,
+      "lng": 34.99,
+      "doctors": [
+        {
+          "name": "Denys Dobrovolskyi",
+          "specialization": "Medical education, Diabetic foot, Ingrown nails, Orthonyxia, Orthosis, Foot massage, Corn"
+        },
+        {
+          "name": "Irina Toporovskaia",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Ingrown nails, Orthosis, Foot massage, Corn"
+        },
+        {
+          "name": "Liora Lev",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails, Corn"
+        },
+        {
+          "name": "Tatyana Katkova",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Corn, Ingrown nails, Foot massage, Manicure"
+        },
+        {
+          "name": "אירינה טינקוב",
+          "specialization": "Orthonyxia, Diabetic foot, Corn, Manicure, Orthosis, Medical education, Foot massage"
+        },
+        {
+          "name": "ילנה קרפינקה",
+          "specialization": "Orthonyxia, Medical education, Ingrown nails, Corn, Orthosis, Manicure"
+        },
+        {
+          "name": "לילי שרון לרנר",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Ingrown nails, Manicure, Orthosis, Corn"
+        }
+      ]
+    },
+    {
+      "city": "Jerusalem",
+      "lat": 31.768,
+      "lng": 35.214,
+      "doctors": [
+        {
+          "name": "Сара Либерзон שרה ליברזון",
+          "specialization": "Diabetic foot, Ingrown nails, Foot massage, Orthonyxia, Corn"
+        },
+        {
+          "name": "נטליה הודיה סרדצה",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Ingrown nails, Corn, Orthosis"
+        }
+      ]
+    },
+    {
+      "city": "Karmiel",
+      "lat": 32.916,
+      "lng": 35.296,
+      "doctors": [
+        {
+          "name": "אנסטסיה נעמה רפין",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails, Corn, Medical education"
+        }
+      ]
+    },
+    {
+      "city": "Katzrin",
+      "lat": 32.993,
+      "lng": 35.689,
+      "doctors": [
+        {
+          "name": "Natalya Telerman",
+          "specialization": "Medical education, Orthonyxia, Ingrown nails, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Kfar Saba",
+      "lat": 32.175,
+      "lng": 34.907,
+      "doctors": [
+        {
+          "name": "אוקסנה קוסמטיק ואסתטיק",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails"
+        },
+        {
+          "name": "ילנה קובילינסקי",
+          "specialization": "Diabetic foot, Orthonyxia, Foot massage, Manicure, Ingrown nails"
+        },
+        {
+          "name": "סופיה",
+          "specialization": "Orthonyxia, Diabetic foot"
+        },
+        {
+          "name": "פנינה גלינה גחפי",
+          "specialization": "Orthonyxia, Ingrown nails, Manicure, Corn, Diabetic foot, Orthosis"
+        }
+      ]
+    },
+    {
+      "city": "Kiryat Malachi",
+      "lat": 31.73,
+      "lng": 34.746,
+      "doctors": [
+        {
+          "name": "אנה סויסה",
+          "specialization": "Diabetic foot, Ingrown nails, Manicure, Corn"
+        }
+      ]
+    },
+    {
+      "city": "Kiryat Shmona",
+      "lat": 33.207,
+      "lng": 35.572,
+      "doctors": [
+        {
+          "name": "Natalya Telerman",
+          "specialization": "Medical education, Orthonyxia, Ingrown nails, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Metula",
+      "lat": 33.279,
+      "lng": 35.578,
+      "doctors": [
+        {
+          "name": "Natalya Telerman",
+          "specialization": "Medical education, Orthonyxia, Ingrown nails, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Netanya",
+      "lat": 32.332,
+      "lng": 34.86,
+      "doctors": [
+        {
+          "name": "Никитин Евгения/יבגניה ניקיטין",
+          "specialization": "Orthonyxia, Medical education, Ingrown nails, Corn, Manicure"
+        },
+        {
+          "name": "יקטרינה שטיין",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails, Orthosis, Corn"
+        }
+      ]
+    },
+    {
+      "city": "Petah Tikva",
+      "lat": 32.084,
+      "lng": 34.888,
+      "doctors": [
+        {
+          "name": "Meri Kotlyar",
+          "specialization": "Orthonyxia, Ingrown nails, Corn, Manicure, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Ramat Gan",
+      "lat": 32.082,
+      "lng": 34.811,
+      "doctors": [
+        {
+          "name": "Alyona Butman",
+          "specialization": "Diabetic foot, Ingrown nails, Corn, Orthonyxia, Manicure, Orthosis, Foot massage"
+        },
+        {
+          "name": "Alyona Butman/ Elena Garkavenko",
+          "specialization": "Orthonyxia, Diabetic foot, Ingrown nails, Corn, Manicure, Orthosis"
+        }
+      ]
+    },
+    {
+      "city": "Rehovot",
+      "lat": 31.892,
+      "lng": 34.811,
+      "doctors": [
+        {
+          "name": "Нина Нуделис",
+          "specialization": "Medical education, Orthonyxia, Diabetic foot, Foot massage, Manicure"
+        }
+      ]
+    },
+    {
+      "city": "Rishon LeZion",
+      "lat": 31.973,
+      "lng": 34.792,
+      "doctors": [
+        {
+          "name": "Brodsky Yulia",
+          "specialization": "Orthonyxia, Diabetic foot, Orthosis, Ingrown nails"
+        },
+        {
+          "name": "ליליה ציודיאוביץ",
+          "specialization": "Diabetic foot, Ingrown nails, Corn, Orthonyxia, Foot massage"
+        },
+        {
+          "name": "רינטה פריידינזון",
+          "specialization": "Manicure, Orthonyxia, Ingrown nails, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Safed",
+      "lat": 32.965,
+      "lng": 35.498,
+      "doctors": [
+        {
+          "name": "Natalya Telerman",
+          "specialization": "Medical education, Orthonyxia, Ingrown nails, Diabetic foot"
+        }
+      ]
+    },
+    {
+      "city": "Tiberias",
+      "lat": 32.795,
+      "lng": 35.531,
+      "doctors": [
+        {
+          "name": "טניה פליגר",
+          "specialization": "Orthonyxia, Medical education, Diabetic foot, Ingrown nails, Corn"
+        }
+      ]
+    },
+    {
+      "city": "Yokneam",
+      "lat": 32.66,
+      "lng": 35.102,
+      "doctors": [
+        {
+          "name": "נטליה בורמקין",
+          "specialization": "Ingrown nails, Orthonyxia, Corn"
+        }
+      ]
+    }
+  ],
+  "unknown_cities": []
+}

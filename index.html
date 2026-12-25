@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a specialist near you — Podolog Israel</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#222;background:#fff}
+  .module{max-width:1160px;margin:0 auto;padding:20px 16px}
+  .head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .head h2{margin:0;font-size:28px;line-height:1.15}
+  .head .sub{color:#666;font-size:15px}
+  .layout{display:flex;gap:16px;align-items:stretch}
+  #map{flex:1 1 auto;height:480px;min-width:0;border-radius:12px;z-index:0}
+  .side{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;min-height:0}
+  #search{padding:10px 12px;border:1px solid #ccc;border-radius:8px;font-size:15px;width:100%}
+  #list{flex:1;overflow:auto;border:1px solid #e5e5e5;border-radius:12px;padding:6px}
+  .city{padding:9px 10px;border-radius:8px;cursor:pointer}
+  .city:hover{background:#f2f7f8}
+  .city b{font-size:15px}
+  .city .n{color:#0b7285;font-weight:700}
+  .city .docs{color:#555;font-size:13.5px;margin-top:2px;line-height:1.45}
+  .btn{display:block;text-align:center;background:#0b7285;color:#fff;text-decoration:none;
+       padding:12px;border-radius:10px;font-weight:600;font-size:15px}
+  .btn:hover{background:#095c6b}
+  .pin{background:#0b7285;color:#fff;border:2px solid #fff;border-radius:50%;
+       width:30px;height:30px;line-height:26px;text-align:center;font-weight:700;font-size:14px;
+       box-shadow:0 1px 5px rgba(0,0,0,.4)}
+  .popup h3{margin:0 0 6px;font-size:16px}
+  .popup ul{margin:0;padding-left:18px}
+  .popup li{margin:3px 0}
+  .spec{color:#666;font-size:13px}
+  @media (max-width:760px){
+    .head h2{font-size:23px}
+    .layout{flex-direction:column}
+    #map{height:360px;flex:none}
+    .side{flex:none}
+    #list{max-height:260px}
+  }
+</style>
+</head>
+<body>
+<section class="module">
+  <div class="head">
+    <h2>Find a specialist near you</h2>
+    <span class="sub" id="count"></span>
+  </div>
+  <div class="layout">
+    <div id="map"></div>
+    <div class="side">
+      <input id="search" type="search" placeholder="Search by city or name…">
+      <div id="list"></div>
+      <a class="btn" href="https://podologisrael.co.il/base" target="_top">Open the specialists database</a>
+    </div>
+  </div>
+</section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+// No fake fallback: if doctors.json cannot be loaded, show an empty map
+// with a message instead of invented specialists.
+const EMPTY_FALLBACK = {"demo": false, "cities": [], "unknown_cities": []};
+
+const map = L.map('map',{scrollWheelZoom:false}).setView([31.9,34.95],8); // Israel
+map.on('focus',()=>map.scrollWheelZoom.enable());
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  maxZoom:18,
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+}).addTo(map);
+
+let entries=[]; // {city, marker, el, haystack}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function render(data){
+  entries.forEach(e=>map.removeLayer(e.marker)); entries=[];
+  const list=document.getElementById('list'); list.innerHTML='';
+  const bounds=[];
+  (data.cities||[]).forEach(c=>{
+    const n=c.doctors.length;
+    const icon=L.divIcon({className:'',html:`<div class="pin">${n}</div>`,iconSize:[30,30],iconAnchor:[15,15]});
+    const items=c.doctors.map(d=>
+      `<li><b>${esc(d.name)}</b>${d.specialization?`<br><span class="spec">${esc(d.specialization)}</span>`:''}</li>`).join('');
+    const marker=L.marker([c.lat,c.lng],{icon}).addTo(map)
+      .bindPopup(`<div class="popup"><h3>${esc(c.city)} · ${n}</h3><ul>${items}</ul></div>`);
+    const el=document.createElement('div'); el.className='city';
+    el.innerHTML=`<b>${esc(c.city)}</b> <span class="n">${n}</span>`+
+      `<div class="docs">${c.doctors.map(d=>esc(d.name)).join(', ')}</div>`;
+    el.addEventListener('click',()=>{map.setView([c.lat,c.lng],11);marker.openPopup();});
+    list.appendChild(el);
+    entries.push({city:c.city,marker,el,
+      haystack:(c.city+' '+c.doctors.map(d=>d.name).join(' ')).toLowerCase()});
+    bounds.push([c.lat,c.lng]);
+  });
+  if(!entries.length) list.innerHTML='<div class="city">Specialists list is temporarily unavailable.</div>';
+  const total=(data.cities||[]).reduce((s,c)=>s+c.doctors.length,0);
+  document.getElementById('count').textContent=
+    `${total} specialists · ${entries.length} cities`+(data.demo?' · demo':'');
+  if(bounds.length) map.fitBounds(bounds,{padding:[30,30]});
+}
+
+document.getElementById('search').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  entries.forEach(en=>{
+    const show=!q||en.haystack.includes(q);
+    en.el.style.display=show?'':'none';
+    if(show&&!map.hasLayer(en.marker)) en.marker.addTo(map);
+    if(!show&&map.hasLayer(en.marker)) map.removeLayer(en.marker);
+  });
+});
+
+fetch('doctors.json',{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(render)
+  .catch(()=>render(EMPTY_FALLBACK));
+</script>
+</body>
+</html>
